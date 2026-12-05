@@ -1,0 +1,16 @@
+=== Q2K + IQ4_NL, STOCK v1.1.1, two cards, round 1 | cards 0,1 |  | 08:04:31
+   cards in use (MiB): 0, 6728 MiB 1, 6539 MiB 
+prompt    512 tok: read    22.5 tok/s · write   8.89 tok/s · first token  22.86 s  (3 runs: write 10.37, 6.92, 9.39)
+prompt   4096 tok: read    29.4 tok/s · write   7.68 tok/s · first token 141.80 s  (3 runs: write 6.58, 7.95, 8.50)
+=== Q2K + IQ4_NL, PATCHED v1.1.1, two cards, round 1 | cards 0,1 |  | 08:14:27
+   cards in use (MiB): 0, 6728 MiB 1, 6539 MiB 
+prompt    512 tok: read    56.0 tok/s · write  11.01 tok/s · first token  15.12 s  (3 runs: write 14.05, 8.61, 10.38)
+prompt   4096 tok: read   116.7 tok/s · write  11.83 tok/s · first token  35.11 s  (3 runs: write 10.07, 10.90, 14.51)
+=== Q2K + IQ4_NL, STOCK v1.1.1, two cards, round 2 | cards 0,1 |  | 08:18:15
+   cards in use (MiB): 0, 6728 MiB 1, 6539 MiB 
+prompt    512 tok: read   115.6 tok/s · write  10.20 tok/s · first token   4.43 s  (3 runs: write 11.29, 8.03, 11.29)
+prompt   4096 tok: read   117.0 tok/s · write  10.92 tok/s · first token  35.00 s  (3 runs: write 11.01, 10.72, 11.02)
+=== Q2K + IQ4_NL, PATCHED v1.1.1, two cards, round 2 | cards 0,1 |  | 08:21:31
+   cards in use (MiB): 0, 6728 MiB 1, 6539 MiB 
+prompt    512 tok: read   118.3 tok/s · write  15.84 tok/s · first token   4.33 s  (3 runs: write 15.84, 15.83, 15.84)
+prompt   4096 tok: read   108.5 tok/s · write  15.28 tok/s · first token  38.35 s  (3 runs: write 15.31, 15.31, 15.22)
