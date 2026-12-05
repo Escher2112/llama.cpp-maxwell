@@ -1,0 +1,101 @@
+TEST stock f16 rc=0 502/502 tests passed 
+TEST stock bf16 rc=0 250/250 tests passed 
+TEST stock q4_0 rc=0 211/211 tests passed 
+TEST stock q4_1 rc=0 174/174 tests passed 
+TEST stock q5_0 rc=0 66/66 tests passed 
+TEST stock q5_1 rc=0 59/59 tests passed 
+TEST stock q8_0 rc=0 212/212 tests passed 
+TEST stock mxfp4 rc=0 167/167 tests passed 
+TEST stock nvfp4 rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST stock q2_K rc=0 67/67 tests passed 
+TEST stock q3_K rc=0 68/68 tests passed 
+TEST stock q4_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST stock q5_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST stock q6_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST stock iq1_s rc=0 53/53 tests passed 
+TEST stock iq1_m rc=0 53/53 tests passed 
+TEST stock iq2_xxs rc=0 163/163 tests passed 
+TEST stock iq2_xs rc=0 64/64 tests passed 
+TEST stock iq2_s rc=0 53/53 tests passed 
+TEST stock iq3_xxs rc=0 53/53 tests passed 
+TEST stock iq3_s rc=0 76/76 tests passed 
+TEST stock iq4_nl rc=0 89/89 tests passed 
+TEST stock iq4_xs rc=0 77/77 tests passed 
+TEST stock tq1_0 rc=1 0/0 tests passed 
+TEST stock tq2_0 rc=1 0/0 tests passed 
+PERF stock f16 1057.58 us/run
+PERF stock bf16 1091.82 us/run
+PERF stock q4_0 376.77 us/run
+PERF stock q4_1 351.45 us/run
+PERF stock q5_0 525.81 us/run
+PERF stock q5_1 522.83 us/run
+PERF stock q8_0 546.24 us/run
+PERF stock mxfp4 470.24 us/run
+PERF stock nvfp4 582.56 us/run
+PERF stock q2_K 360.88 us/run
+PERF stock q3_K 436.68 us/run
+PERF stock q4_K 482.23 us/run
+PERF stock q5_K 539.89 us/run
+PERF stock q6_K 566.46 us/run
+PERF stock iq1_s 385.25 us/run
+PERF stock iq1_m 448.74 us/run
+PERF stock iq2_xxs 562.53 us/run
+PERF stock iq2_xs 609.58 us/run
+PERF stock iq2_s 600.04 us/run
+PERF stock iq3_xxs 664.80 us/run
+PERF stock iq3_s 754.36 us/run
+PERF stock iq4_nl 441.42 us/run
+PERF stock iq4_xs 426.54 us/run
+PERF stock tq1_0 
+PERF stock tq2_0 
+TEST patched f16 rc=0 502/502 tests passed 
+TEST patched bf16 rc=0 250/250 tests passed 
+TEST patched q4_0 rc=0 211/211 tests passed 
+TEST patched q4_1 rc=0 174/174 tests passed 
+TEST patched q5_0 rc=0 66/66 tests passed 
+TEST patched q5_1 rc=0 59/59 tests passed 
+TEST patched q8_0 rc=0 212/212 tests passed 
+TEST patched mxfp4 rc=0 167/167 tests passed 
+TEST patched nvfp4 rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST patched q2_K rc=0 67/67 tests passed 
+TEST patched q3_K rc=0 68/68 tests passed 
+TEST patched q4_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST patched q5_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST patched q6_K rc=134 no-summary ABORT:GGML_ASSERT(convert_func != nullptr)
+TEST patched iq1_s rc=0 53/53 tests passed 
+TEST patched iq1_m rc=0 53/53 tests passed 
+TEST patched iq2_xxs rc=0 163/163 tests passed 
+TEST patched iq2_xs rc=0 64/64 tests passed 
+TEST patched iq2_s rc=0 53/53 tests passed 
+TEST patched iq3_xxs rc=0 53/53 tests passed 
+TEST patched iq3_s rc=0 76/76 tests passed 
+TEST patched iq4_nl rc=0 89/89 tests passed 
+TEST patched iq4_xs rc=0 77/77 tests passed 
+TEST patched tq1_0 rc=1 0/0 tests passed 
+TEST patched tq2_0 rc=1 0/0 tests passed 
+PERF patched f16 1058.70 us/run
+PERF patched bf16 1092.99 us/run
+PERF patched q4_0 271.24 us/run
+PERF patched q4_1 268.88 us/run
+PERF patched q5_0 450.22 us/run
+PERF patched q5_1 392.54 us/run
+PERF patched q8_0 476.61 us/run
+PERF patched mxfp4 385.61 us/run
+PERF patched nvfp4 583.04 us/run
+PERF patched q2_K 313.00 us/run
+PERF patched q3_K 433.00 us/run
+PERF patched q4_K 394.51 us/run
+PERF patched q5_K 463.64 us/run
+PERF patched q6_K 458.02 us/run
+PERF patched iq1_s 327.84 us/run
+PERF patched iq1_m 395.33 us/run
+PERF patched iq2_xxs 523.76 us/run
+PERF patched iq2_xs 548.88 us/run
+PERF patched iq2_s 556.04 us/run
+PERF patched iq3_xxs 589.34 us/run
+PERF patched iq3_s 654.79 us/run
+PERF patched iq4_nl 333.68 us/run
+PERF patched iq4_xs 301.49 us/run
+PERF patched tq1_0 
+PERF patched tq2_0 
+=== MAXWELL CHECK DONE 07:55:30
