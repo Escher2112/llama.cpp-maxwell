@@ -1,0 +1,17 @@
+=== 10:04:47 patched-lzmoff (llama-v1.1.1-cuda-sm52-mmvq -lzm off)  cards (MiB): 6728 MiB 6539 MiB  RAM free: 28 GB
+prompt    512 tok (new text): read    74.9 tok/s · write  15.00 tok/s · first token   7.06 s  (runs: write 15.61, 14.38)
+prompt   4096 tok (new text): read    79.8 tok/s · write  14.03 tok/s · first token  51.35 s  (runs: write 13.61, 14.44)
+new chat questions, one try each: write median 14.09 tok/s (range 13.91-14.44; 13.9, 14.1, 14.1, 14.0, 14.3, 14.4)
+=== 10:09:50 patched-lazy (llama-v1.1.1-cuda-sm52-mmvq )  cards (MiB): 6728 MiB 6539 MiB  RAM free: 28 GB
+prompt    512 tok (new text): read   120.0 tok/s · write  15.85 tok/s · first token   4.27 s  (runs: write 15.85, 15.84)
+prompt   4096 tok (new text): read   117.2 tok/s · write  15.31 tok/s · first token  34.95 s  (runs: write 15.31, 15.31)
+new chat questions, one try each: write median 14.92 tok/s (range 14.82-15.92; 15.9, 15.9, 15.0, 14.9, 14.8, 14.8)
+=== 10:14:12 stock-lzmoff (llama-v1.1.1-cuda-sm52 -lzm off)  cards (MiB): 6728 MiB 6539 MiB  RAM free: 28 GB
+prompt    512 tok (new text): read   118.1 tok/s · write  11.30 tok/s · first token   4.34 s  (runs: write 11.30, 11.30)
+prompt   4096 tok (new text): read   116.7 tok/s · write  11.02 tok/s · first token  35.09 s  (runs: write 11.02, 11.02)
+new chat questions, one try each: write median 11.33 tok/s (range 10.94-11.34; 11.3, 11.3, 11.3, 11.3, 10.9, 11.1)
+=== 10:19:22 stock-lazy (llama-v1.1.1-cuda-sm52 )  cards (MiB): 6728 MiB 6539 MiB  RAM free: 28 GB
+prompt    512 tok (new text): read   117.4 tok/s · write  11.26 tok/s · first token   4.36 s  (runs: write 11.24, 11.29)
+prompt   4096 tok (new text): read   115.3 tok/s · write  11.01 tok/s · first token  35.51 s  (runs: write 11.01, 11.01)
+new chat questions, one try each: write median 11.17 tok/s (range 11.00-11.32; 11.3, 11.0, 11.1, 11.1, 11.2, 11.2)
+=== 10:24:20 FRESH 5810 DONE
