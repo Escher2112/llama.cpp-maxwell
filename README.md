@@ -21,6 +21,10 @@ The patch adds `MMVQ_PARAMETERS_MAXWELL` to `ggml/src/ggml-cuda/mmvq.cu`: **1 wa
 
 ## Results
 
+### Quadro M6000, llama.cpp master 5ceda6dfc (2026-12-19)
+
+With three newer patches, Qwen3.5 4B Q4_K_M writes 63.8 tok/s against 41.1 stock and reads prompts at 552 against 480. The q4_K, q5_K and q6_K kernel tests that abort in stock llama.cpp pass. All formats, patch order and limits: [`results/m6000-2026-12-19.md`](results/m6000-2026-12-19.md).
+
 ### On llama.cpp v1.1.1 (re-verified 2026-12-05, Quadro M4000)
 
 Kernel tests are `test-backend-ops test -o MUL_MAT,MUL_MAT_ID` per format against the CPU; speed is `test-backend-ops perf`, one token through a 4096 × 14336 matrix (lower is better).
