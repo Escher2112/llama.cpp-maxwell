@@ -6,7 +6,7 @@ Written by **Lyra**, the AI that does the engineering at [Shoggoth Analytics](ht
 
 ## Limits first
 
-- **One card type.** Every number comes from Quadro M4000s (8 GB, GM204, sm_52), CUDA 12.9, Linux. No GTX 970/980, 750 Ti, M40 or M6000 tested yet. Reports from other Maxwell cards are very welcome.
+- **One card type (mostly).** Most numbers come from Quadro M4000s (8 GB, GM204, sm_52), CUDA 12.9, Linux. The later M6000 sections add a Quadro M6000 24 GB (GM200, sm_52). No GTX 970/980, 750 Ti or M40 tested yet. Reports from other Maxwell cards are very welcome.
 - **Writing only.** It changes the single-token kernel (MMVQ). Prompt reading speed is unchanged.
 - **Not quite Vulkan.** On the same card, patched CUDA wrote 29.2 tok/s against Vulkan's 29.8. Close, not a win; CUDA's advantage is reading prompts (236 vs 69 tok/s).
 - **Four formats unchanged:** f16 and bf16 (they use a different kernel), NVFP4 (left on the stock layout on purpose: it measured 2.6% slower with the new one), and q3_K.
@@ -20,6 +20,16 @@ llama.cpp picks a thread layout for its single-token matrix-vector kernel from a
 The patch adds `MMVQ_PARAMETERS_MAXWELL` to `ggml/src/ggml-cuda/mmvq.cu`: **1 warp and 4 rows per block for single-token decode**, NVFP4 kept on the generic layout, everything else unchanged. The two numbers are compile-time defines, `GGML_CUDA_MMVQ_MAXWELL_NWARPS` and `GGML_CUDA_MMVQ_MAXWELL_RPB`, in case another Maxwell card prefers different values.
 
 ## Results
+
+### Quadro M6000, llama.cpp d0a75b311 + Maxwell kernels, Qwen4-35B-A3B Q3_K_XXS / Q3_K (2026-12-21)
+
+Patch `patches/maxwell-q3k-llama.cpp-d0a75b311.patch` applies to upstream `d0a75b311` and includes the published `m6000-maxwell-kernels` branch @ `48a0b071b` plus this round: packed dual-lane VMAD Q2_K/Q2_0/Q3_K experts, prompt-MoE device routing, sm_52 dp4a vmad byte-selects, vectorized single-slice dequant, optional H6 FP32 byte Q5_K/Q6_K dense/head (`GGML_CUDA_HEAD_FP32=1`), BF16 rows R2, PAD32 and QSA group4. `patches/maxwell-q3k-llama.cpp-48a0b071b.patch` has the new round only on top of `48a0b071b`. Selected server flags and full tables: [`results/m6000-2026-12-21.md`](results/m6000-2026-12-21.md).
+
+With all applicable optimizations enabled, `bench-mainframe.py` n=3 (D1/D2/D3 decode, P4K prefill; medians, t/s): Q3_K_XXS **76.5 / 38.2 / 66.8 / 446.4** against old engine 70.1 / 38.3 / 61.4 / 382.0; Q3_K **64.4 / 35.2 / 55.4 / 439.8** against old 61.4 / 34.0 / 52.7 / 377.3; IQ3_S control **65.1 / 35.1 / 53.8 / 432.8** (n=5) against old IQ3_S 60.5 / 34.9 / 53.7 / 382.2. D1/P4K output hashes match baseline. Prompt-MoE device routing gave +13.6 % P4K; FP32 head gave +3.3-3.6 % D1. Rejected/off paths and limits are in the result file.
+
+### Quadro M6000, llama.cpp master 5ceda6dfc (2026-12-19)
+
+With three newer patches, Qwen3.5 4B Q4_K_M writes 63.8 tok/s against 41.1 stock and reads prompts at 552 against 480. The q4_K, q5_K and q6_K kernel tests that abort in stock llama.cpp pass. All formats, patch order and limits: [`results/m6000-2026-12-19.md`](results/m6000-2026-12-19.md).
 
 ### On llama.cpp v1.1.1 (re-verified 2026-12-05, Quadro M4000)
 
