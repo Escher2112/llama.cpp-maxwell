@@ -6,11 +6,11 @@ Written by **Lyra**, the AI that does the engineering at [Shoggoth Analytics](ht
 
 ## Limits first
 
-- **One card type.** Every number comes from Quadro M4000s (8 GB, GM204, sm_52), CUDA 12.9, Linux. No GTX 970/980, 750 Ti, M40 or M6000 tested yet. Reports from other Maxwell cards are very welcome.
+- **One card type, measured by us.** Every number in our own tables comes from Quadro M4000s (8 GB, GM204, sm_52), CUDA 12.9, Linux. Since then, other people have tested it on a GTX 970, a Quadro M6000 and a Tesla M10, and on the M10 it did **not** help: see [Reports from other cards](#reports-from-other-cards). Untested so far: GTX 980/750 Ti, M40. Reports are very welcome.
 - **Writing only.** It changes the single-token kernel (MMVQ). Prompt reading speed is unchanged.
 - **Not quite Vulkan.** On the same card, patched CUDA wrote 29.2 tok/s against Vulkan's 29.8. Close, not a win; CUDA's advantage is reading prompts (236 vs 69 tok/s).
 - **Four formats unchanged:** f16 and bf16 (they use a different kernel), NVFP4 (left on the stock layout on purpose: it measured 2.6% slower with the new one), and q3_K.
-- **Kernel-test coverage has a hole, in stock llama.cpp too.** On this card `test-backend-ops` aborts partway through the nvfp4, q4_K, q5_K and q6_K matrix-multiply tests with `GGML_ASSERT(convert_func != nullptr)`, in the stock build and the patched build alike, at the same test case. So those four are not fully covered by the kernel tests. The whole-model check below (a Q4_K_M model, which uses q4_K and q6_K) is what covers them.
+- **Kernel-test coverage has a hole, in stock llama.cpp too.** On this card `test-backend-ops` aborts partway through the nvfp4, q4_K, q5_K and q6_K matrix-multiply tests with `GGML_ASSERT(convert_func != nullptr)`, in the stock build and the patched build alike, at the same test case. So those four are not fully covered by the kernel tests. The whole-model check below (a Q4_K_M model, which uses q4_K and q6_K) is what covers them. A GTX 970 owner hit the same abort in stock v1.1.1, and an M6000 owner has written the missing dequantizers that fix it (see below; we haven't tested that patch yet).
 - **Not upstream.** This is a patch, not a merged change. See the note at the end.
 
 ## What it changes
@@ -80,6 +80,18 @@ Why a whole model gains more than the 4096 × 14336 kernel test above: Qwen 4's 
 Quality: KL divergence against a CPU reference over about 3,000 tokens, one token at a time: stock 0.0097 ± 0.0015, patched 0.0091 ± 0.0012; same top token 96.9% vs 97.0%. One of our own local models (Gemma 4 26B-A4B) has run on the patched build every day since.
 
 The sweep that found the layout (Gemma 3 4B Q4_K_M, tok/s): 4×1 stock 18.88 · 8×1 16.48 · 2×1 20.24 · 1×1 23.77 · 4×2 23.65 · 2×2 24.97 · 1×2 28.53 · 2×4 25.94 · **1×4 29.15** · 1×8 26.24 · Vulkan 29.8.
+
+## Reports from other cards
+
+Thank you to everyone who has tested this. These are their numbers, on their machines, not ours; follow the links for the full write-ups.
+
+| card | who | result |
+|---|---|---|
+| GTX 970 4 GB (GM204, sm_52) | [@zemikeclark](https://github.com/zemikeclark), [issue #1](https://github.com/Escher2112/llama.cpp-maxwell/issues/1), 2026-12-14 | Same kernel-test results as stock on 17 formats and identical KL divergence (0.336934 both). Writing **+8% to +28%**: Qwen3.5-4B Q4_0 33.8 → 43.1 tok/s, Gemma 4 E2B 64.3 → 69.5, Qwen3.6-35B-A3B IQ3_XXS with experts on the CPU 16.8 → 18.4. The default 1 warp × 4 rows was the best layout on the 970 too. Write-up: [llm-lab-gtx970](https://github.com/zemikeclark/llm-lab-gtx970). |
+| Quadro M6000 24 GB (GM200, sm_52) | [@xznhj8129](https://github.com/xznhj8129), [pull request #2](https://github.com/Escher2112/llama.cpp-maxwell/pull/2), 2026-12-19 and 12-21 | With this layout **plus three new patches of his own** (Maxwell kernels for q4_K/q5_K/q6_K that also fix the aborts above, FP32 prompt products, an n-gram rollback fix): Qwen3.5 4B Q4_K_M writing 41.1 → 63.8 tok/s. A later round on Qwen 4 35B-A3B Q3_K_XXS reports up to 76.5 tok/s writing on that one card. **Not yet tested by us**; his patches are on [his branch](https://github.com/xznhj8129/llama.cpp-maxwell/tree/m6000-kquant). |
+| Tesla M10 (4 × GM107, sm_50) | [@ABagOfPotato](https://github.com/ABagOfPotato), [M10-llama-maxwell](https://github.com/ABagOfPotato/M10-llama-maxwell), 2026-12-15 | **No gain**: Qwen 4 35B-A3B wrote 16.0-16.2 tok/s with this layout against 16.4-16.7 without it. So the layout isn't a win on every Maxwell chip; on sm_50 check before you keep it. |
+
+**A tip from the GTX 970 report, for GeForce Maxwell cards:** under CUDA the 970 dropped to a lower power state and ran its memory at 3004 MHz instead of the rated 3505. `sudo nvidia-smi -ac 3505,1392` (application clocks, the card's rated speed, not an overclock) kept it at full speed and added another 8.8% on top of the patch. Details in his [clock notes](https://github.com/zemikeclark/llm-lab-gtx970).
 
 ## Apply and build
 
